@@ -1,0 +1,33 @@
+:root {
+  --background: #e9f1ec;
+  --text: #10312c;
+  --muted: #4a665f;
+  --line: #c3d5cb;
+  --river: #0b8270;
+  --rising: #a63d14;
+  --falling: #1d5f9c;
+  --warning: #a81e2d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--text);
+  background: var(--background);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--river);
+  outline-offset: 3px;
+}

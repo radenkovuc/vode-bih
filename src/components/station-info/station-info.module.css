@@ -1,0 +1,20 @@
+.section {
+  margin-top: 2.5rem;
+}
+
+.section dl {
+  margin: 0.5rem 0 1rem;
+}
+
+.section dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section p {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
