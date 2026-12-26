@@ -11,12 +11,3 @@ export const getLastDays = (readings: Reading[], days: number) => {
   const from = toTimestamp(last.time) - days * 24 * HOUR_MS;
   return readings.filter((r) => toTimestamp(r.time) >= from);
 };
-
-/** Latest full-hour readings, newest first, with the change from the previous one. */
-export const getHourlyRows = (readings: Reading[], count: number) => {
-  const hourly = readings.filter((r) => r.time.slice(14, 16) === "00");
-  return hourly
-    .map((r, i) => ({ ...r, changeCm: i > 0 ? r.levelCm - hourly[i - 1].levelCm : null }))
-    .slice(-count)
-    .reverse();
-};

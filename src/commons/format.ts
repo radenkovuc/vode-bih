@@ -7,3 +7,9 @@ export const formatTime = (iso: string) => {
   const [, month, day] = date.split("-");
   return `${day}.${month}. u ${time.slice(0, 5)}`;
 };
+
+/** "2026-12-26" → "26.12.2026." */
+export const formatDate = (isoDate: string) => {
+  const [year, month, day] = isoDate.split("-");
+  return `${day}.${month}.${year}.`;
+};

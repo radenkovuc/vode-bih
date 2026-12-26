@@ -1,0 +1,66 @@
+.section {
+  margin-top: 2.5rem;
+}
+
+.chart {
+  padding-left: 2.75rem;
+}
+
+.value {
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.plot {
+  position: relative;
+  height: 14rem;
+}
+
+.grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--line);
+}
+
+.grid span {
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* The whole column is the hover target; only the bar is visible. */
+.column {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.bar {
+  position: absolute;
+  left: 50%;
+  width: min(1.25rem, calc(100% - 2px));
+  min-height: 4px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: var(--river);
+}
+
+.column:hover .bar,
+.column:focus-visible .bar {
+  background: var(--text);
+}
+
+.dates {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}

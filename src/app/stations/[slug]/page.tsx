@@ -1,31 +1,27 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { STATIONS } from "@/commons/stations";
-import { StationDetails } from "@/components/station-details/station-details";
-import { StationHeading } from "@/components/station-heading/station-heading";
+import { fetchStationList, findStation } from "@/commons/station-list";
+import { StationContent } from "@/components/station-content/station-content";
 import styles from "../../page.module.css";
 
-export const generateStaticParams = () => STATIONS.map(({ slug }) => ({ slug }));
+export const generateStaticParams = async () => {
+  const stations = await fetchStationList();
+  return stations.map(({ slug }) => ({ slug }));
+};
 
 export const generateMetadata = async ({
   params,
 }: PageProps<"/stations/[slug]">): Promise<Metadata> => {
   const { slug } = await params;
-  const station = STATIONS.find((s) => s.slug === slug);
+  const station = await findStation(slug);
   return { title: station && `Vodostaj Vrbasa: ${station.name} | Vode BiH` };
 };
 
-const StationPage = async ({ params }: PageProps<"/stations/[slug]">) => {
-  const { slug } = await params;
-  const station = STATIONS.find((s) => s.slug === slug);
-  if (!station) notFound();
-
+const StationPage = ({ params }: PageProps<"/stations/[slug]">) => {
   return (
     <main className={styles.page}>
-      <StationHeading name={station.name} />
-      <Suspense fallback={<p>Učitavanje mjerenja…</p>}>
-        <StationDetails slug={slug} />
+      <Suspense fallback={<p>Učitavanje stanice…</p>}>
+        <StationContent params={params} />
       </Suspense>
     </main>
   );
