@@ -1,31 +1,31 @@
 {
-  "name": "vode-bih",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "seed": "node --env-file=.env.local scripts/seed-stations.mjs",
-    "migrate": "node --env-file=.env.local scripts/migrate-station-id.mjs",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
-  },
-  "dependencies": {
-    "@vercel/functions": "^4.0.8",
-    "mongodb": "^8.0.0",
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.3",
-    "prettier": "3.10.3",
-    "typescript": "^5"
-  }
+    "name": "vode-bih",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "eslint",
+        "seed": "node --env-file=.env.local scripts/seed-stations.mjs",
+        "migrate": "node --env-file=.env.local scripts/migrate-station-id.mjs",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "dependencies": {
+        "@vercel/functions": "^4.0.8",
+        "mongodb": "^8.0.0",
+        "next": "16.5.3",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+    },
+    "devDependencies": {
+        "@types/node": "^20",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "eslint": "^10",
+        "eslint-config-next": "16.5.3",
+        "prettier": "3.10.3",
+        "typescript": "^5"
+    }
 }

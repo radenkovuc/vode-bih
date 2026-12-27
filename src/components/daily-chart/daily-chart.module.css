@@ -1,78 +1,78 @@
 .section {
-  margin-top: 2.5rem;
+    margin-top: 2.5rem;
 }
 
 .chart {
-  padding-left: 2.75rem;
+    padding-left: 2.75rem;
 }
 
 /* The top margin leaves room for the tooltip, so showing it does not move the chart. */
 .plot {
-  position: relative;
-  height: 14rem;
-  margin-top: 2rem;
-  /* Sliding a finger sideways picks days; vertical swipes still scroll the page. */
-  touch-action: pan-y;
-  /* Long presses and slides select no text and open no callout. */
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
+    position: relative;
+    height: 14rem;
+    margin-top: 2rem;
+    /* Sliding a finger sideways picks days; vertical swipes still scroll the page. */
+    touch-action: pan-y;
+    /* Long presses and slides select no text and open no callout. */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }
 
 .grid {
-  position: absolute;
-  left: 0;
-  right: 0;
-  border-top: 1px solid var(--line);
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--line);
 }
 
 .grid span {
-  position: absolute;
-  right: calc(100% + 0.5rem);
-  transform: translateY(-50%);
-  font-size: 0.75rem;
-  color: var(--muted);
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: var(--muted);
 }
 
 /* The whole column is the hover target; only the bar is visible. */
 .column {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .bar {
-  position: absolute;
-  left: 50%;
-  width: min(1.25rem, calc(100% - 2px));
-  min-height: 4px;
-  transform: translateX(-50%);
-  border-radius: 4px;
-  background: var(--river);
+    position: absolute;
+    left: 50%;
+    width: min(1.25rem, calc(100% - 2px));
+    min-height: 4px;
+    transform: translateX(-50%);
+    border-radius: 4px;
+    background: var(--river);
 }
 
 /* Marks the chosen day; :hover would stay stuck on the last bar touched on a phone. */
 .active .bar {
-  background: var(--text);
+    background: var(--text);
 }
 
 .dates {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
-  color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--muted);
 }
 
 .tooltip {
-  position: absolute;
-  bottom: calc(100% + 0.25rem);
-  font-size: 0.875rem;
-  font-weight: 650;
-  white-space: nowrap;
-  pointer-events: none;
+    position: absolute;
+    bottom: calc(100% + 0.25rem);
+    font-size: 0.875rem;
+    font-weight: 650;
+    white-space: nowrap;
+    pointer-events: none;
 }

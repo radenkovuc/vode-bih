@@ -1,46 +1,46 @@
 .current {
-  margin-top: 1.5rem;
+    margin-top: 1.5rem;
 }
 
 .level {
-  font-size: 4.5rem;
-  font-stretch: 82%;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
+    font-size: 4.5rem;
+    font-stretch: 82%;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
 }
 
 .level span {
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--muted);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--muted);
 }
 
 .current strong[data-trend="raste"] {
-  color: var(--rising);
+    color: var(--rising);
 }
 .current strong[data-trend="pada"] {
-  color: var(--falling);
+    color: var(--falling);
 }
 
 .changes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2.5rem;
-  margin: 1.5rem 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin: 1.5rem 0 1rem;
 }
 
 .changes dt {
-  font-size: 0.875rem;
-  color: var(--muted);
+    font-size: 0.875rem;
+    color: var(--muted);
 }
 
 .changes dd {
-  font-size: 1.25rem;
-  font-weight: 650;
+    font-size: 1.25rem;
+    font-weight: 650;
 }
 
 .status[data-warning] {
-  font-weight: 700;
-  color: var(--warning);
+    font-weight: 700;
+    color: var(--warning);
 }

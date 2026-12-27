@@ -1,16 +1,16 @@
 .section {
-  margin-top: 2.5rem;
+    margin-top: 2.5rem;
 }
 
 .section ul {
-  margin-top: 0.5rem;
-  list-style: none;
+    margin-top: 0.5rem;
+    list-style: none;
 }
 
 .section li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.4rem 0;
-  border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--line);
 }

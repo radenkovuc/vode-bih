@@ -1,26 +1,26 @@
 .refresh {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 1.5rem;
 }
 
 .refresh button {
-  padding: 0.5rem 1.25rem;
-  border: 1px solid var(--river);
-  border-radius: 1.5rem;
-  background: var(--river);
-  color: var(--background);
-  font: inherit;
-  cursor: pointer;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--river);
+    border-radius: 1.5rem;
+    background: var(--river);
+    color: var(--background);
+    font: inherit;
+    cursor: pointer;
 }
 
 .refresh button:disabled {
-  opacity: 0.6;
-  cursor: wait;
+    opacity: 0.6;
+    cursor: wait;
 }
 
 .refresh span {
-  color: var(--muted);
+    color: var(--muted);
 }
