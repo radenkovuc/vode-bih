@@ -16,7 +16,7 @@ export const OverviewContent = async () => {
       </p>
       <ol className={styles.river}>
         {stations.map((s) => (
-          <StationRow key={s.slug} station={s} />
+          <StationRow key={s.id} station={s} />
         ))}
       </ol>
       <p className={styles.source}>

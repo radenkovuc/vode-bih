@@ -10,16 +10,16 @@ import { connection } from "next/server";
 import styles from "./station-details.module.css";
 
 interface Props {
-  slug: string;
+  stationId: string;
 }
 
-export const StationDetails = async ({ slug }: Props) => {
+export const StationDetails = async ({ stationId }: Props) => {
   // Read at request time so measurements are not baked into the build.
   await connection();
   const [measurement, readings, days] = await Promise.all([
-    fetchMeasurement(slug),
-    fetchReadings(slug),
-    fetchDailyData(slug),
+    fetchMeasurement(stationId),
+    fetchReadings(stationId),
+    fetchDailyData(stationId),
   ]);
 
   return (
@@ -37,7 +37,7 @@ export const StationDetails = async ({ slug }: Props) => {
           <StationInfo measurement={measurement} />
         </>
       )}
-      <OtherStations currentSlug={slug} />
+      <OtherStations currentId={stationId} />
     </>
   );
 };

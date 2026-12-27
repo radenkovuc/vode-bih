@@ -37,6 +37,14 @@ try {
   );
   console.log(`Added ${result.upsertedCount}, updated ${result.modifiedCount}.`);
   console.log(`Stations in the database: ${await collection.countDocuments()}`);
+
+  // The other collections refer to a station by its _id, in stationId.
+  const db = client.db();
+  await db.collection("measurement").createIndex({ stationId: 1 }, { unique: true });
+  await db.collection("reading").createIndex({ stationId: 1, time: 1 }, { unique: true });
+  // $merge in updateDailyData needs this unique index.
+  await db.collection("daily-data").createIndex({ stationId: 1, date: 1 }, { unique: true });
+  console.log("Indexes created.");
 } finally {
   await client.close();
 }

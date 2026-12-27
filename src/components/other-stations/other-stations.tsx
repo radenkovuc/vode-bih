@@ -5,10 +5,10 @@ import { fetchStations } from "@/commons/stations";
 import styles from "./other-stations.module.css";
 
 interface Props {
-  currentSlug: string;
+  currentId: string;
 }
 
-export const OtherStations = async ({ currentSlug }: Props) => {
+export const OtherStations = async ({ currentId }: Props) => {
   const stations = await fetchStations();
 
   return (
@@ -16,9 +16,9 @@ export const OtherStations = async ({ currentSlug }: Props) => {
       <h2>Ostale stanice na Vrbasu</h2>
       <ul>
         {stations
-          .filter((s) => s.slug !== currentSlug)
-          .map(({ slug, name, measurement: m }) => (
-            <li key={slug}>
+          .filter((s) => s.id !== currentId)
+          .map(({ id, slug, name, measurement: m }) => (
+            <li key={id}>
               <Link href={`/stations/${slug}`}>{name}</Link>
               <span>
                 {m?.waterLevelCm == null ? "–" : `${formatNumber(m.waterLevelCm)} cm`}{" "}

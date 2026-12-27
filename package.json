@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "node --env-file=.env.local scripts/seed-stations.mjs"
+    "seed": "node --env-file=.env.local scripts/seed-stations.mjs",
+    "migrate": "node --env-file=.env.local scripts/migrate-station-id.mjs"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.8",
     "mongodb": "^8.0.0",
     "next": "16.5.3",
     "react": "19.3.1",

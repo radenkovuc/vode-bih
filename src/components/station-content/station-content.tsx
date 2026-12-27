@@ -17,7 +17,7 @@ export const StationContent = async ({ params }: Props) => {
     <>
       <StationHeading name={station.name} />
       <Suspense fallback={<p>Učitavanje mjerenja…</p>}>
-        <StationDetails slug={slug} />
+        <StationDetails stationId={station.id} />
       </Suspense>
     </>
   );

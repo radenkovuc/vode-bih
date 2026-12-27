@@ -1,56 +1,71 @@
 "use server";
 
+import { MongoServerError, ObjectId, type AnyBulkWriteOperation } from "mongodb";
 import { updateTag } from "next/cache";
 import { updateDailyData } from "./daily-data";
-import { connectToDatabase } from "./db";
+import { getDatabase } from "./db";
 import { fetchSourceMeasurement, fetchSourceReadings } from "./source-api";
 import { fetchStationList } from "./station-list";
 import { MEASUREMENTS_TAG, type DBMeasurement, type DBReading } from "./stations";
 
-/** Copies the latest data of every station from the API into the database. */
+/** MongoDB's error code for a document that breaks a unique index. */
+const DUPLICATE_KEY = 11000;
+
+/**
+ * Updates every station's current measurement and adds the readings the database does not have yet.
+ * The history is fetched only when the measurement is newer than the latest stored reading,
+ * and the daily data is recalculated only for the days that got new readings.
+ */
 export const refreshData = async () => {
-  const stations = await fetchStationList();
-  const client = await connectToDatabase();
-  let failed: string[];
+  const [stations, db] = await Promise.all([fetchStationList(), getDatabase()]);
+  const measurements = db.collection<DBMeasurement>("measurement");
+  const readings = db.collection<DBReading>("reading");
 
-  try {
-    const measurements = client.db().collection<DBMeasurement>("measurement");
-    const readings = client.db().collection<DBReading>("reading");
-    await measurements.createIndex({ slug: 1 }, { unique: true });
-    await readings.createIndex({ slug: 1, time: 1 }, { unique: true });
-    // $merge in updateDailyData needs this unique index.
-    await client.db().collection("daily-data").createIndex({ slug: 1, date: 1 }, { unique: true });
+  // Time of the latest stored reading of every station, in one query.
+  const latest = await readings
+    .aggregate<{ _id: ObjectId; time: string }>([
+      { $group: { _id: "$stationId", time: { $max: "$time" } } },
+    ])
+    .toArray();
+  const latestTime = new Map(latest.map((l) => [l._id.toHexString(), l.time]));
 
-    const results = await Promise.allSettled(
-      stations.map(async ({ slug, measurementUrl, historyUrl }) => {
-        const [measurement, history] = await Promise.all([
-          fetchSourceMeasurement(measurementUrl),
-          fetchSourceReadings(historyUrl),
-        ]);
+  const results = await Promise.allSettled(
+    stations.map(async ({ id, measurementUrl, historyUrl }) => {
+      const stationId = new ObjectId(id);
+      const since = latestTime.get(id);
 
-        await measurements.replaceOne(
-          { slug },
-          { slug, measurement, fetchedAt: new Date() },
-          { upsert: true },
-        );
-        if (history.length === 0) return;
+      const measurement = await fetchSourceMeasurement(measurementUrl);
+      await measurements.replaceOne(
+        { stationId },
+        { stationId, measurement, fetchedAt: new Date() },
+        { upsert: true },
+      );
+      // Times share one format, so comparing the strings compares the times.
+      if (since && measurement.measuredAt && measurement.measuredAt <= since) return;
 
-        // Upsert, so older readings stay in the database and none are duplicated.
+      const history = await fetchSourceReadings(historyUrl);
+      const added = since ? history.filter((r) => r.time > since) : history;
+      if (added.length === 0) return;
+
+      try {
         await readings.bulkWrite(
-          history.map(({ time, levelCm }) => ({
-            updateOne: { filter: { slug, time }, update: { $set: { levelCm } }, upsert: true },
-          })),
+          added.map(
+            ({ time, levelCm }): AnyBulkWriteOperation<DBReading> => ({
+              insertOne: { document: { stationId, time, levelCm } },
+            }),
+          ),
           { ordered: false },
         );
-        await updateDailyData(client.db(), slug);
-      }),
-    );
+      } catch (error) {
+        // A refresh that ran at the same time may have added some of them already.
+        if (!(error instanceof MongoServerError && error.code === DUPLICATE_KEY)) throw error;
+      }
+      await updateDailyData(db, stationId, added[0].time.slice(0, 10));
+    }),
+  );
 
-    failed = stations.filter((_, i) => results[i].status === "rejected").map((s) => s.name);
-    results.forEach((r) => r.status === "rejected" && console.error(r.reason));
-  } finally {
-    await client.close();
-  }
+  const failed = stations.filter((_, i) => results[i].status === "rejected").map((s) => s.name);
+  results.forEach((r) => r.status === "rejected" && console.error(r.reason));
 
   updateTag(MEASUREMENTS_TAG);
   return failed.length > 0 ? `Nije osvježeno: ${failed.join(", ")}.` : "Podaci su osvježeni.";
