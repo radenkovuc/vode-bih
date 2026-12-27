@@ -26,7 +26,9 @@ export const updateDailyData = async (db: Db, stationId: ObjectId, fromDate: str
           maxCm: { $max: "$levelCm" },
         },
       },
-      { $project: { _id: 0, stationId: { $literal: stationId }, date: "$_id", minCm: 1, maxCm: 1 } },
+      {
+        $project: { _id: 0, stationId: { $literal: stationId }, date: "$_id", minCm: 1, maxCm: 1 },
+      },
       { $merge: { into: "daily-data", on: ["stationId", "date"], whenMatched: "replace" } },
     ])
     .toArray();
@@ -41,7 +43,10 @@ export const fetchDailyData = async (stationId: string): Promise<DailyData[]> =>
   const db = await getDatabase();
   return await db
     .collection<DBDailyData>("daily-data")
-    .find({ stationId: new ObjectId(stationId) }, { projection: { _id: 0, date: 1, minCm: 1, maxCm: 1 } })
+    .find(
+      { stationId: new ObjectId(stationId) },
+      { projection: { _id: 0, date: 1, minCm: 1, maxCm: 1 } },
+    )
     .sort({ date: -1 })
     .limit(DAYS_SHOWN)
     .toArray();

@@ -49,11 +49,9 @@ export const refreshData = async () => {
 
       try {
         await readings.bulkWrite(
-          added.map(
-            ({ time, levelCm }): AnyBulkWriteOperation<DBReading> => ({
-              insertOne: { document: { stationId, time, levelCm } },
-            }),
-          ),
+          added.map(({ time, levelCm }): AnyBulkWriteOperation<DBReading> => ({
+            insertOne: { document: { stationId, time, levelCm } },
+          })),
           { ordered: false },
         );
       } catch (error) {

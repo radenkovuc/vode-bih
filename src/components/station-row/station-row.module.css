@@ -23,13 +23,27 @@
   background: var(--river);
 }
 
-.station:nth-child(2) { --river-width: 4px; }
-.station:nth-child(3) { --river-width: 5px; }
-.station:nth-child(4) { --river-width: 6px; }
-.station:nth-child(5) { --river-width: 8px; }
-.station:nth-child(6) { --river-width: 9px; }
-.station:nth-child(7) { --river-width: 11px; }
-.station:nth-child(8) { --river-width: 13px; }
+.station:nth-child(2) {
+  --river-width: 4px;
+}
+.station:nth-child(3) {
+  --river-width: 5px;
+}
+.station:nth-child(4) {
+  --river-width: 6px;
+}
+.station:nth-child(5) {
+  --river-width: 8px;
+}
+.station:nth-child(6) {
+  --river-width: 9px;
+}
+.station:nth-child(7) {
+  --river-width: 11px;
+}
+.station:nth-child(8) {
+  --river-width: 13px;
+}
 
 .station:first-child::before {
   top: 50%;
@@ -94,8 +108,12 @@
   font-weight: 650;
 }
 
-.trend[data-trend="raste"] { color: var(--rising); }
-.trend[data-trend="pada"] { color: var(--falling); }
+.trend[data-trend="raste"] {
+  color: var(--rising);
+}
+.trend[data-trend="pada"] {
+  color: var(--falling);
+}
 
 .status {
   font-weight: 700;

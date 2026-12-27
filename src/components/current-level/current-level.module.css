@@ -16,8 +16,12 @@
   color: var(--muted);
 }
 
-.current strong[data-trend="raste"] { color: var(--rising); }
-.current strong[data-trend="pada"] { color: var(--falling); }
+.current strong[data-trend="raste"] {
+  color: var(--rising);
+}
+.current strong[data-trend="pada"] {
+  color: var(--falling);
+}
 
 .changes {
   display: flex;

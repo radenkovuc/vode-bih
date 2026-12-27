@@ -6,15 +6,17 @@
   padding-left: 2.75rem;
 }
 
-.value {
-  margin: 0.5rem 0;
-  font-size: 0.875rem;
-  font-weight: 650;
-}
-
+/* The top margin leaves room for the tooltip, so showing it does not move the chart. */
 .plot {
   position: relative;
   height: 14rem;
+  margin-top: 2rem;
+  /* Sliding a finger sideways picks days; vertical swipes still scroll the page. */
+  touch-action: pan-y;
+  /* Long presses and slides select no text and open no callout. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .grid {
@@ -40,6 +42,7 @@
   border: 0;
   background: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .bar {
@@ -52,8 +55,8 @@
   background: var(--river);
 }
 
-.column:hover .bar,
-.column:focus-visible .bar {
+/* Marks the chosen day; :hover would stay stuck on the last bar touched on a phone. */
+.active .bar {
   background: var(--text);
 }
 
@@ -63,4 +66,13 @@
   margin-top: 0.5rem;
   font-size: 0.75rem;
   color: var(--muted);
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+  pointer-events: none;
 }

@@ -33,6 +33,10 @@
   height: 16rem;
   margin-top: 2rem;
   touch-action: pan-y;
+  /* Long presses and slides select no text and open no callout. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .plot svg {

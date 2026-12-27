@@ -58,16 +58,25 @@ export const LevelChart = ({ readings, thresholds }: Props) => {
             className={styles.plot}
             onPointerMove={showNearest}
             onPointerDown={showNearest}
-            onPointerLeave={() => setActiveTime(null)}
+            // After a touch the value stays, so it can be read once the finger is lifted.
+            onPointerLeave={(e) => e.pointerType === "mouse" && setActiveTime(null)}
           >
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Graf vodostaja u cm">
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              role="img"
+              aria-label="Graf vodostaja u cm"
+            >
               {chart.ticks.map((t) => (
                 <line key={t.value} className={styles.grid} x1="0" x2="100" y1={t.y} y2={t.y} />
               ))}
               {chart.thresholds.map((t) => (
                 <line key={t.name} className={styles.threshold} x1="0" x2="100" y1={t.y} y2={t.y} />
               ))}
-              <polyline className={styles.line} points={chart.points.map((p) => `${p.x},${p.y}`).join(" ")} />
+              <polyline
+                className={styles.line}
+                points={chart.points.map((p) => `${p.x},${p.y}`).join(" ")}
+              />
             </svg>
             {chart.ticks.map((t) => (
               <span key={t.value} className={styles.tick} style={{ top: `${t.y}%` }}>
@@ -81,7 +90,10 @@ export const LevelChart = ({ readings, thresholds }: Props) => {
             ))}
             {active && (
               <>
-                <span className={styles.dot} style={{ left: `${active.x}%`, top: `${active.y}%` }} />
+                <span
+                  className={styles.dot}
+                  style={{ left: `${active.x}%`, top: `${active.y}%` }}
+                />
                 <span
                   className={styles.tooltip}
                   style={{ left: `${active.x}%`, transform: `translateX(-${active.x}%)` }}

@@ -9,7 +9,10 @@ export const StationInfo = ({ measurement: m }: Props) => {
   const rows = [
     { label: "Vodotok", value: "Vrbas" },
     { label: "Kota nule vodokaza", value: m.gaugeZeroM == null ? null : `${m.gaugeZeroM} m n.m.` },
-    { label: "Kota vodnog lica", value: m.waterSurfaceM == null ? null : `${m.waterSurfaceM} m n.m.` },
+    {
+      label: "Kota vodnog lica",
+      value: m.waterSurfaceM == null ? null : `${m.waterSurfaceM} m n.m.`,
+    },
     { label: "Protok", value: m.flowM3s == null ? null : `${m.flowM3s} m³/s` },
   ];
 

@@ -16,7 +16,10 @@ const dropIndex = async (collection, name) => {
 const client = await MongoClient.connect(process.env.MONGODB_URI || "");
 try {
   const db = client.db();
-  const stations = await db.collection("station").find({}, { projection: { slug: 1 } }).toArray();
+  const stations = await db
+    .collection("station")
+    .find({}, { projection: { slug: 1 } })
+    .toArray();
   const measurements = db.collection("measurement");
   const readings = db.collection("reading");
   const daily = db.collection("daily-data");
@@ -31,13 +34,16 @@ try {
     const m = await measurements.updateMany(...change);
     const r = await readings.updateMany(...change);
     const d = await daily.updateMany(...change);
-    console.log(`${slug}: ${m.modifiedCount} measurement, ${r.modifiedCount} readings, ${d.modifiedCount} days`);
+    console.log(
+      `${slug}: ${m.modifiedCount} measurement, ${r.modifiedCount} readings, ${d.modifiedCount} days`,
+    );
   }
 
   const left = await Promise.all(
     [measurements, readings, daily].map((c) => c.countDocuments({ slug: { $exists: true } })),
   );
-  if (left.some((n) => n > 0)) console.warn(`Documents of unknown stations still have a slug: ${left}`);
+  if (left.some((n) => n > 0))
+    console.warn(`Documents of unknown stations still have a slug: ${left}`);
 
   await measurements.createIndex({ stationId: 1 }, { unique: true });
   await readings.createIndex({ stationId: 1, time: 1 }, { unique: true });
