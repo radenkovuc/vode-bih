@@ -44,6 +44,8 @@ try {
     await db.collection("reading").createIndex({stationId: 1, time: 1}, {unique: true});
     // $merge in updateDailyData needs this unique index.
     await db.collection("daily-data").createIndex({stationId: 1, date: 1}, {unique: true});
+    // Lists the runs of the import, newest first.
+    await db.collection("import-log").createIndex({startedAt: -1});
     console.log("Indexes created.");
 } finally {
     await client.close();
